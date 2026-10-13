@@ -126,12 +126,16 @@ def main() -> int:
         print(f"  note: pdftotext -layout splits {split_headings} (tool heuristic; "
               f"pypdf and `pdftotext -raw` read them intact)")
 
+    # Required terms must survive both extractors. pdftotext -layout rebuilds words from glyph
+    # positions and can hide a letterspacing fault that pypdf (the ATS-style stream walk) exposes,
+    # e.g. a masthead reading "Ba c k e n d E ng i n e e r".
     if a.require:
-        low = text.lower()
-        missing = [t for t in a.require if t.lower() not in low]
-        print(f"required    : {len(a.require) - len(missing)}/{len(a.require)} terms found")
-        for t in missing:
-            print(f"  !! missing term: {t!r}")
+        sources = {"pdftotext": text.lower(), "pypdf": stream_text.lower()}
+        missing = [(t, src) for t in a.require for src, body in sources.items() if t.lower() not in body]
+        found_all = len({t for t in a.require} - {t for t, _ in missing})
+        print(f"required    : {found_all}/{len(a.require)} terms found by both extractors")
+        for t, src in missing:
+            print(f"  !! missing term: {t!r} ({src})")
         if missing:
             ok = False
 

@@ -274,6 +274,11 @@ At ₹96.30 per US$ (3 Oct 2026, dollarrupee.in), **₹11.25 LPA ≈ $974/month*
 
 ### Negotiation
 - **The current-CTC question:** give the true figure, ₹7.5 LPA. Indian employers often check payslips or Form 16. Then move the conversation to the role: *"Based on the scope and the market for engineers with production anti-bot extraction, Go and Python, and AWS, I'm looking at ₹16–18 LPA."* Don't negotiate as a percentage hike.
+- **Which expected figure to give (updated 2026-10-12):**
+  - **₹16–18 LPA** where the role's posted or estimated band above starts at ₹18L or more.
+  - **₹14 LPA** on Naukri profile fields and most application forms.
+  - **Never above a posted band's maximum.** TravClan posts ₹7–14L, so say ₹14L there.
+  - **One figure per company.** Details: [`../../naukri/02-profile-copy.md`](../../naukri/02-profile-copy.md) §10.
 - **Pay structure:** ask for fixed and variable pay separately, and judge offers on fixed pay. ₹12.5L fixed is your floor.
 - **Use your notice period:** "I can join in 30 days" is an advantage, so say it early.
 - **Timing:** apply in batches so offers land within the same 1–2 weeks. A competing offer is your strongest lever.

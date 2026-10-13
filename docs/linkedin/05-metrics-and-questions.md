@@ -51,7 +51,10 @@ Your LinkedIn says December 2024 and dates Associate Technical Consultant to Nov
 profile side by side sees a contradiction, and date inconsistency is one of the things background checks
 actually catch. Tell me which is right and I will correct the losing document.
 
-**2. Is your official current job title "Software Engineer" or "Software Engineer – Data"?**
+**2. ✅ Answered 2026-10-12: "Software Engineer – Data".** Change the LinkedIn title to match (§7, Role 1).
+Original question kept below for context.
+
+**Is your official current job title "Software Engineer" or "Software Engineer – Data"?**
 LinkedIn says the former; both resumes, your portfolio site and the master profile say the latter. I have
 recommended "Software Engineer – Data" because LinkedIn Recruiter's Title filter reads this field and the word
 "Data" changes which searches you appear in — but only if that is genuinely your title.

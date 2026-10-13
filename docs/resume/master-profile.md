@@ -1,7 +1,7 @@
 # Master Profile — Aman Nikumb
 
 > Factual career data store in the Resume Tailor plugin format. NOT a formatted resume.
-> Every statement below is traceable to one of: `public/Aman_Nikumb_Resume.pdf` (CUR), `public/Aman_Nikumb_Resume_old.pdf` (OLD), `src/lib/content.ts` (SITE), the candidate's answers on 2026-09-14 (USER-1), his corrections and additions on 2026-10-02 (USER-2), the live hirebeacon.in /about page read 2026-10-03 (LIVE), or the LinkedIn profile export `Profile.pdf` read 2026-10-05 (LI).
+> Every statement below is traceable to one of: `public/Aman_Nikumb_Resume.pdf` (CUR), `public/Aman_Nikumb_Resume_old.pdf` (OLD), `src/lib/content.ts` (SITE), the candidate's answers on 2026-09-14 (USER-1), his corrections and additions on 2026-10-02 (USER-2), the live hirebeacon.in /about page read 2026-10-03 (LIVE), the LinkedIn profile export `Profile.pdf` read 2026-10-05 (LI), his Naukri profile screenshots read 2026-10-12 (NK), or his answers on 2026-10-12 (USER-3).
 > Anything not listed here must NOT appear in a tailored resume.
 
 ## Contact
@@ -39,6 +39,9 @@ Technologies: Python, Golang, FastAPI, AWS (ECR, EKS, CloudWatch, S3), browser a
 **Backend & extraction track — Variants: `web-scraping` (also usable in `data-engineer` for cloud/backend credit)**
 - Developed the end-to-end backend system for a client travel-aggregator web portal and deployed it on AWS. Working knowledge of ECR, EKS, CloudWatch and S3. (USER-2)
 - Built data-extraction services for two hotel websites fronted by enterprise bot-management platforms (**Kasada**, **Akamai**). (USER-2)
+  - **Open question (2026-10-12):** both resumes and the LinkedIn copy add the technique clause "through browser
+    automation, session and fingerprint handling, and adaptive request pacing". This record doesn't contain it. The
+    Naukri copy omits it until the candidate confirms it.
   - **Authorization context, stated by the candidate (USER-2): publicly available data, collected within the sites' terms of service and at polite rate limits.** Describe the engineering problem and the compliance posture. NEVER write bypass, evade, defeat, break, circumvent, crack or "anti-bot bypass".
 - Upgraded the in-house data-extraction framework with **multi-browser-engine support**. (USER-2)
 - Wrote some backend services in **Golang**. (USER-2)
@@ -70,6 +73,15 @@ Achievements / responsibilities:
 
 Metrics: ~70% manual-effort reduction; 40%+ fewer redundant API calls.
 
+#### Engineo achievement not tied to a specific role (NK, USER-3)
+- Built onboarding workflows, authentication and configuration for a **multi-tenant architecture**. (NK — his
+  Naukri wording is "Engineered multi-tenant architecture to handle onboarding workflows, authentication, and
+  configuration"; USER-3 confirmed it accurate on 2026-10-12. Which role and period it belongs to is not stated, so
+  attach it only to a whole-company entry such as Naukri's, never to one dated role.)
+- His Naukri text also calls the travel-client platform "a distributed microservice platform capable of processing
+  high data volumes … for automated data aggregation and monitoring". Same project as the distributed extraction
+  platform above; "high data volumes" is unquantified — never attach a number. Prefer "Built" to his "Architected".
+
 #### Associate Technical Consultant | Nov 2024 – Dec 2024 (~2 months) (LI)
 > **New role, discovered in the LinkedIn export on 2026-10-05. It appears in neither resume.** It is the first
 > role at Engineo and the reason company tenure starts in Nov 2024 while the engineering role starts later.
@@ -85,6 +97,15 @@ they are the kind of unsupported impact claim this profile exists to prevent.
 **Positioning note:** this is ERP/infrastructure consulting, not software engineering. Keep it to a single line in
 any document so it cannot compete with the engineering narrative. Its real resume value is (a) unbroken tenure from
 Nov 2024 and (b) a small, genuine Linux/Nginx/deployment credit.
+
+### Neocraft Technologies — Mobile / App Developer (internship) | Jul 2023 – Dec 2023 (NK)
+Visibility: **never** — excluded from every document by the candidate's choice on 2026-10-12 (USER-3). Recorded so
+the history is complete, and so nobody re-adds it by accident.
+- Pre-graduation Android internship: Java, Kotlin, XML, Android Studio, Figma. Built the UI of a stock-market
+  learning app. A separate self-built Android chatbot (Kotlin, XML, Firebase, ChatGPT API, Nov–Dec 2023) was listed
+  under it on Naukri.
+- Why excluded: the designation "Mobile / App Developer" and the Android stack pull mobile-app recruiters into a
+  backend/scraping profile, and neither resume carries it, so listing it creates a resume-vs-profile mismatch.
 
 ## Projects (solo builds, 2026) — Visibility: always (ordering varies by variant)
 
@@ -112,6 +133,12 @@ recruitment notices crawled from **central and state government recruiting bodie
 - Scheduled GitHub Actions: daily crawl, weekly digest, weekly apply-URL verification sweep; runs entirely on free-tier infrastructure.
 - Semantic résumé→job matching: PDF → LLM skill extraction → MiniLM 384-dim embeddings → pgvector cosine top-25 via a Postgres RPC → fallback-chained LLM rationale; row-level security on every table.
 - Verified metrics: 4,959 company career pages crawled; 69,318 live private-sector listings; 203 open government listings; 336 tests (251 + 85); 384-dim embeddings; 50% close-out threshold.
+- **Re-read 2026-10-12 (LIVE):** 4,959 career pages; **70,467** live private-sector jobs; **192** open government jobs.
+  The listing counts move daily, so quote them as "about 70,000" (or with a date), never as a fixed figure, and never
+  quote the government count. 4,959 and 336 are stable.
+- **Open question (2026-10-12): does HireBeacon use Playwright?** The resume's HireBeacon stack line lists it; this
+  record's stack does not, and the crawling is described as HTTP work against undocumented ATS APIs. Until confirmed,
+  the Naukri copy leaves Playwright off HireBeacon.
 - Other live features (context for interviews, not resume copy): resume match scoring with a top-25 ranked list, an "Ask Beam" explainer grounded only on the computed match, weekly search digests, deadline reminders and calendar for government roles, transparent salary filters, official apply links only.
 
 ### XBRL Intelligence Engine — github.com/aman0981/XBRL_Engine (CUR, SITE)
@@ -166,6 +193,22 @@ Legend: **U** = used in work or a project (bullet evidence exists) · **L** = li
 
 **Cloud, infra & tooling:** AWS — ECR, EKS, CloudWatch, S3, OpenSearch (U/C — deployment of the travel-aggregator portal, USER-2), Docker (U), GitHub Actions (U), Git/GitHub (U), Pytest (U — 135 + 336 tests), Alembic (U), structlog (U), Postman (L), JMeter (L), pgAdmin (L), VS Code (L)
 
+**Listed on his Naukri profile (NK, 2026-10-12) — keep low in any list, never as a headline claim:** Design
+Patterns, SOLID principles, Swagger/OpenAPI (implied by FastAPI's generated docs), Docker Compose (also LI, as
+"Docker-Compose"), LLM API integration (U — HireBeacon's Groq/Gemini skill extraction and rationale), Nginx (LI —
+ERP role), JMeter load testing (L), Object Oriented Programming (NK).
+
+**Skill-duration ledger (2026-10-12), used for Naukri IT skills and screening answers.** Evidence by role, counting
+engineering work from Dec 2024 (the conservative side of the unresolved date):
+- **Both roles → 1 yr 10 m as of Oct 2026:** Python, FastAPI, web scraping / data extraction, REST APIs, Docker.
+- **Associate role only (to Mar 2026) → 1 yr 4 m:** Django, DRF, PostgreSQL, MongoDB, Redis, Celery, RabbitMQ,
+  BeautifulSoup, Playwright, OpenSearch.
+- **Current role only (from Apr 2026) → 6 m:** Golang, Elasticsearch, AWS ECR/EKS/CloudWatch.
+- **Open (confirm):** start of associate-role AWS S3/OpenSearch work; whether early Databricks exposure used
+  PySpark; any Playwright use after Mar 2026.
+
+Never round these up. Add months only for skills still in use.
+
 **Still NOT claimable (no evidence as of 2026-10-02):** Airflow, dbt, Fivetran, Azure Data Factory, Kafka, Snowflake, BigQuery, Redshift, Spark SQL / Databricks SQL, Unity Catalog, Delta Live Tables, Spark performance tuning, Scrapy, httpx, XPath, Terraform, Azure, GCP, Kubernetes as an operator (EKS is deployment-level working knowledge only, not cluster administration).
 
 ## Languages
@@ -180,9 +223,11 @@ Legend: **U** = used in work or a project (bullet evidence exists) · **L** = li
   engineering role. Company tenure (Nov 2024) is not in dispute; the role boundary is. A recruiter who opens the
   resume and the profile side by side sees the discrepancy. **Ask the candidate which is correct, then fix the
   losing document.** Until then, do not restate either date as settled fact.
-- **Title conflict (LI):** LinkedIn lists the current title as plain **"Software Engineer"**; both resumes and SITE
-  say **"Software Engineer – Data"**. Needs verification. The LinkedIn Recruiter *Title* filter reads this field, so
-  the word "Data" being present or absent changes which searches he appears in.
+- **Title — RESOLVED 2026-10-12 (USER-3):** the official current title is **"Software Engineer – Data"**, matching
+  both resumes, SITE and his Naukri profile. LinkedIn's plain "Software Engineer" is the document to correct.
+- **Naukri employment (USER-3):** Naukri carries **one** Engineo entry, Software Engineer – Data, **Nov 2024 –
+  Present**, with the promotion and earlier roles described in its text. Company tenure from Nov 2024 is undisputed,
+  so this sidesteps the unresolved role-boundary conflict above without restating either date.
 - **Frontend exposure (LI):** his LinkedIn summary claims "knowledge of HTML5, CSS, JavaScript". Knowledge-level
   only, self-declared, no project evidence. Do not list these as skills on a backend/data profile — they dilute.
 - Experience framing: "2 years" (USER-1).

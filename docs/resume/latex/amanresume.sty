@@ -99,17 +99,23 @@
 \newcommand{\sep}{{\color{ARrule}\ \textbar\ }}
 \newcommand{\clink}[2]{\href{#1}{\color{ARmuted}#2}}
 
+% Masthead tracking is capped for text extraction, not looks. At \textls[180] on the name and
+% [120] on the small-caps tagline, pypdf (the content-stream walk PDFBox/Tika-based ATS use) read
+% "AMAN NI KUMB" and "Ba c k e n d E ng i n e e r", so a title search for "Backend Engineer" missed.
+% The entry employer at [40] always extracted intact; these values keep the gaps at or below it.
+% Verified by docs/resume/tools/pdf_check.py, which checks required terms with both extractors.
+
 % \ARname{...} — letterspaced display capitals, the signature of the layout.
 \newcommand{\ARname}[1]{%
   \begingroup\centering
-  {\fontsize{21.5pt}{23pt}\selectfont\textls[180]{\MakeUppercase{#1}}\par}%
+  {\fontsize{21.5pt}{23pt}\selectfont\textls[70]{\MakeUppercase{#1}}\par}%
   \endgroup}
 
 % \ARtagline{...} — letterspaced small capitals in the accent.
 \newcommand{\ARtagline}[1]{%
   \vspace{4pt}%
   \begingroup\centering
-  {\color{ARaccent}\fontsize{9.3pt}{11pt}\selectfont\textls[120]{\scshape #1}\par}%
+  {\color{ARaccent}\fontsize{9.3pt}{11pt}\selectfont\textls[40]{\scshape #1}\par}%
   \endgroup}
 
 % \ARcontact{...} — contact line, then the double rule that closes the masthead.
