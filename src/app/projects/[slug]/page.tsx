@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ExternalLink, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
 import { GithubIcon } from "@/components/ui/BrandIcons";
 import { projects, site } from "@/lib/content";
 import { Nav } from "@/components/Nav";
@@ -81,11 +81,13 @@ export default async function ProjectPage({
 
           <Reveal delay={0.2}>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Button href={project.demoUrl} variant="primary" external>
-                Live demo
-                <ExternalLink className="h-4 w-4" aria-hidden="true" />
-              </Button>
-              <Button href={project.repoUrl} variant="ghost" external>
+              {project.demoUrl && (
+                <Button href={project.demoUrl} variant="primary" external>
+                  Live demo
+                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                </Button>
+              )}
+              <Button href={project.repoUrl} variant={project.demoUrl ? "ghost" : "primary"} external>
                 <GithubIcon className="h-4 w-4" />
                 View code
               </Button>
@@ -109,7 +111,21 @@ export default async function ProjectPage({
         {/* Cover / live demo */}
         <Section className="!py-0">
           <Reveal>
-            <LiveDemoFrame url={project.demoUrl} poster={project.cover} title={project.name} />
+            {project.demoUrl ? (
+              <LiveDemoFrame url={project.demoUrl} poster={project.cover} title={project.name} />
+            ) : (
+              <figure className="overflow-hidden rounded-2xl border border-border-strong bg-surface">
+                <div className="relative aspect-[16/10] bg-bg">
+                  <Image
+                    src={project.cover}
+                    alt={`${project.name} — product screenshot`}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 60vw"
+                    className="object-cover object-top"
+                  />
+                </div>
+              </figure>
+            )}
           </Reveal>
         </Section>
 
@@ -156,11 +172,7 @@ export default async function ProjectPage({
         <Section className="!pt-0">
           <Reveal>
             <div className="relative overflow-hidden rounded-2xl border border-accent/30 bg-accent/[0.06] p-8 md:p-10">
-              <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-accent/10 blur-3xl" />
-              <div className="flex items-center gap-2">
-                <Sparkles className="h-5 w-5 text-accent" aria-hidden="true" />
-                <span className="kicker">The differentiator</span>
-              </div>
+              <span className="kicker">The differentiator</span>
               <p className="mt-4 max-w-3xl text-xl font-medium leading-relaxed text-fg md:text-2xl">
                 {project.differentiator}
               </p>

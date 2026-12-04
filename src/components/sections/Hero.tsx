@@ -3,7 +3,7 @@ import { profile, socials } from "@/lib/content";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { SocialIcon } from "@/components/ui/SocialIcon";
-import { Hero3DBackground } from "@/components/hero/Hero3DBackground";
+import { HeroBackdrop } from "@/components/hero/HeroBackdrop";
 import { HeroPortrait } from "@/components/hero/HeroPortrait";
 
 export function Hero() {
@@ -12,15 +12,15 @@ export function Hero() {
       id="top"
       className="relative flex min-h-[100svh] items-center overflow-hidden pt-16"
     >
-      <Hero3DBackground />
+      <HeroBackdrop />
 
       <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-6 py-16 md:grid-cols-[1.15fr_0.85fr] md:gap-16 md:px-8">
         {/* Left — content */}
         <div>
           <Reveal>
             <span className="inline-flex items-center gap-2 rounded-full border border-border-strong bg-white/[0.03] px-3 py-1 font-mono text-xs text-fg-3">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_8px_rgba(45,212,191,0.85)]" />
-              Open to Software / Data Engineer roles
+              <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+              Open to Backend, AI & Data Engineer roles
             </span>
           </Reveal>
 
@@ -64,7 +64,7 @@ export function Hero() {
                   target={s.icon === "mail" ? undefined : "_blank"}
                   rel="noreferrer noopener"
                   aria-label={s.label}
-                  className="grid h-10 w-10 place-items-center rounded-lg border border-border-strong bg-white/[0.02] text-fg-3 transition-all hover:-translate-y-0.5 hover:border-accent/40 hover:text-accent"
+                  className="grid h-10 w-10 place-items-center rounded-lg border border-border-strong bg-white/[0.02] text-fg-3 transition-colors hover:border-accent/40 hover:text-accent"
                 >
                   <SocialIcon name={s.icon} className="h-[18px] w-[18px]" />
                 </a>
@@ -73,8 +73,10 @@ export function Hero() {
           </Reveal>
         </div>
 
-        {/* Right — dynamic 3D portrait (tilt + scroll drift + framing words) */}
-        <HeroPortrait />
+        {/* Right — one calm portrait card, the hero's single visual */}
+        <Reveal delay={0.2} className="justify-self-center md:justify-self-end">
+          <HeroPortrait />
+        </Reveal>
       </div>
     </section>
   );

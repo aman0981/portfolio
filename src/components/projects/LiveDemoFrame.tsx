@@ -6,9 +6,8 @@ import { ExternalLink, Play } from "lucide-react";
 
 /**
  * Browser-chrome framed live-demo. Shows the cover screenshot as a poster with
- * a "Launch" overlay; clicking loads the URL in an iframe. Always offers
- * "Open in new tab". Note: demo URLs are currently localhost (see plan) — the
- * inline frame works on the developer's machine; visitors use the new-tab link.
+ * a "Launch" overlay; clicking loads the public URL in an iframe. Always offers
+ * "Open in new tab". Only rendered for projects that have a public demoUrl.
  */
 export function LiveDemoFrame({
   url,
@@ -67,7 +66,7 @@ export function LiveDemoFrame({
                 <button
                   type="button"
                   onClick={() => setLive(true)}
-                  className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-bg shadow-[0_8px_30px_-8px_rgba(45,212,191,0.5)] transition-all hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2"
+                  className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-bg shadow-[inset_0_1px_0_rgba(255,255,255,0.15)] transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2"
                 >
                   <Play className="h-4 w-4" aria-hidden="true" />
                   Launch live demo

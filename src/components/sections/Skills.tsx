@@ -17,7 +17,7 @@ export function Skills() {
         {skills.map((group, index) => (
           <li key={group.label}>
             <Reveal delay={index * 0.05} className="h-full">
-              <div className="group h-full rounded-2xl border border-border-strong bg-surface p-5 transition-all duration-200 hover:border-accent/30 hover:-translate-y-0.5 sm:p-6">
+              <div className="group h-full rounded-2xl border border-border-strong bg-surface p-5 transition-colors duration-200 hover:border-accent/30 sm:p-6">
                 <div className="flex items-center gap-2.5">
                   <span
                     aria-hidden="true"
@@ -29,7 +29,7 @@ export function Skills() {
                     aria-hidden="true"
                     className="h-1 w-1 rounded-full bg-accent/60 transition-colors duration-200 group-hover:bg-accent"
                   />
-                  <h3 className="font-mono text-xs uppercase tracking-wide text-fg-4">
+                  <h3 className="font-mono text-xs text-fg-4">
                     {group.label}
                   </h3>
                 </div>

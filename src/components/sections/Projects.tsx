@@ -25,7 +25,7 @@ export function Projects() {
 
           return (
             <Reveal key={project.slug} delay={i * 0.08} y={28}>
-              <article className="group relative grid grid-cols-1 overflow-hidden rounded-[1.5rem] border border-border-strong bg-surface transition-all duration-300 hover:border-accent/40 hover:shadow-[0_30px_80px_-40px_rgba(45,212,191,0.25)] md:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)]">
+              <article className="group relative grid grid-cols-1 overflow-hidden rounded-[1.5rem] border border-border-strong bg-surface transition-colors duration-300 hover:border-accent/40 md:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)]">
                 {/* Cover — framed product shot */}
                 <Link
                   href={caseStudyHref}
@@ -38,7 +38,7 @@ export function Projects() {
                       alt={`${project.name} — product screenshot`}
                       fill
                       sizes="(max-width: 768px) 100vw, 45vw"
-                      className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.025]"
+                      className="object-cover object-top"
                     />
                     {/* depth + framing */}
                     <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-bg/55 via-bg/5 to-transparent" />
@@ -60,7 +60,7 @@ export function Projects() {
                   }`}
                 >
                   <div>
-                    <p className="font-mono text-xs uppercase tracking-[0.18em] text-fg-4">
+                    <p className="font-mono text-xs text-fg-4">
                       <span className="text-accent/80">{project.role}</span>
                       <span className="mx-2 text-fg-4/60">/</span>
                       <span className="tnum">{project.year}</span>
@@ -73,7 +73,7 @@ export function Projects() {
                       >
                         {project.name}
                         <ArrowUpRight
-                          className="mt-1.5 h-5 w-5 shrink-0 text-fg-4 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
+                          className="mt-1.5 h-5 w-5 shrink-0 text-fg-4 transition-[color,transform] duration-200 group-hover:translate-x-0.5 group-hover:text-accent"
                           aria-hidden="true"
                         />
                       </Link>
@@ -117,16 +117,18 @@ export function Projects() {
                       Case study
                       <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                     </Button>
-                    <Button
-                      href={project.demoUrl}
-                      external
-                      variant="ghost"
-                      size="sm"
-                      aria-label={`${project.name} — live demo (opens in a new tab)`}
-                    >
-                      <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                      Live demo
-                    </Button>
+                    {project.demoUrl && (
+                      <Button
+                        href={project.demoUrl}
+                        external
+                        variant="ghost"
+                        size="sm"
+                        aria-label={`${project.name} — live demo (opens in a new tab)`}
+                      >
+                        <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                        Live demo
+                      </Button>
+                    )}
                     <Button
                       href={project.repoUrl}
                       external

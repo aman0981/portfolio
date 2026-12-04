@@ -26,27 +26,21 @@ export function Experience() {
                 className="absolute -left-[7px] mt-2 flex h-3.5 w-3.5 items-center justify-center"
               >
                 {item.current ? (
-                  <>
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
-                    <span className="relative inline-flex h-3.5 w-3.5 rounded-full border-2 border-bg bg-accent shadow-[0_0_0_3px_rgba(45,212,191,0.18)]" />
-                  </>
+                  <span className="relative inline-flex h-3.5 w-3.5 rounded-full border-2 border-bg bg-accent" />
                 ) : (
-                  <span className="relative inline-flex h-3.5 w-3.5 rounded-full border-2 border-accent bg-bg shadow-[0_0_0_3px_rgba(45,212,191,0.08)]" />
+                  <span className="relative inline-flex h-3.5 w-3.5 rounded-full border-2 border-accent bg-bg" />
                 )}
               </span>
 
-              <article className="group rounded-2xl border border-border-strong bg-surface p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/30 md:p-7">
+              <article className="group rounded-2xl border border-border-strong bg-surface p-6 transition-colors duration-200 hover:border-accent/30 md:p-7">
                 {/* Period + tags */}
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                  <span className="tnum font-mono text-xs uppercase tracking-tight text-fg-4">
+                  <span className="tnum font-mono text-xs text-fg-4">
                     {item.period}
                   </span>
                   {item.current && (
                     <span className="inline-flex items-center gap-1.5 font-mono text-xs text-accent">
-                      <span className="relative flex h-1.5 w-1.5">
-                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
-                        <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
-                      </span>
+                      <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
                       Current
                     </span>
                   )}

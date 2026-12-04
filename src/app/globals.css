@@ -41,7 +41,6 @@
 
 :root {
   color-scheme: dark;
-  --accent-glow: rgba(45, 212, 191, 0.14);
 }
 
 * {
@@ -114,12 +113,11 @@ body {
   letter-spacing: -0.012em;
 }
 
-/* Eyebrow / kicker: mono, uppercase, positive tracking */
+/* Eyebrow / kicker: mono, sentence case, quiet tracking */
 .kicker {
   font-family: var(--font-mono);
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
-  font-size: 0.72rem;
+  letter-spacing: 0.01em;
+  font-size: 0.8125rem;
   color: var(--color-accent);
 }
 

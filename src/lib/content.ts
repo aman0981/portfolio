@@ -10,13 +10,18 @@ export const site = {
   url: "https://amannikumb.dev", // update to final domain before deploy
   locale: "en_US",
   description:
-    "Aman Nikumb — Software Engineer (Data). Backend & data engineer building async ETL pipelines, distributed systems, and AI-powered platforms with Python, FastAPI, PySpark, Databricks and PostgreSQL.",
+    "Aman Nikumb — Software Engineer (Data). Backend & AI engineer building LLM and multi-agent systems, async ETL pipelines, and distributed services with Python, FastAPI, Amazon Bedrock, PySpark and PostgreSQL.",
   keywords: [
     "Software Engineer",
+    "AI Engineer",
+    "LLM Engineer",
     "Data Engineer",
     "Backend Developer",
     "Python",
     "FastAPI",
+    "Amazon Bedrock",
+    "RAG",
+    "MCP",
     "PySpark",
     "Databricks",
     "ETL",
@@ -34,8 +39,8 @@ export const profile = {
   headshot: "/aman-nikumb.png",
   resume: "/Aman_Nikumb_Resume.pdf",
   // Hero value-proposition — Forward Deployed Engineer trajectory
-  tagline: "I turn client requirements into shipped software, deployed pipelines, and business-ready analytics.",
-  heroLine: "Backend & data engineer building async ETL, distributed systems, and AI-powered platforms — end to end.",
+  tagline: "I turn client requirements into shipped software — backend APIs, LLM & multi-agent AI systems, and the data pipelines and analytics behind them.",
+  heroLine: "Backend & AI engineer building LLM and multi-agent systems, data pipelines, and distributed services — end to end.",
   yearsExperience: "1.5+",
 };
 
@@ -66,10 +71,10 @@ export const nav = [
 // ----------------------------------------------------------------------------
 export const about = {
   kicker: "About",
-  heading: "Backend roots, data-engineering focus.",
+  heading: "Backend roots, AI & data focus",
   paragraphs: [
-    "I'm a Software Engineer on the Data team at Engineo Solutions, where I was promoted from Associate Software Engineer in April 2026. Over 1.5+ years I've designed scalable APIs, distributed systems, and automation pipelines — and increasingly own data end-to-end: ingestion, transformation, and the analytics layer on top.",
-    "Day to day I build code-first ETL on Databricks/PySpark (bronze → silver → gold), stream filtered data out of Elasticsearch through APIs, and harden services with caching, rate-limiting, and layered API security. On my own time I ship full products solo — an async financial-data engine and an AI job-intelligence platform — front to back.",
+    "I'm a Software Engineer on the Data team at Engineo Solutions, where I was promoted from Associate Software Engineer in April 2026. Over 1.5+ years I've designed scalable APIs, distributed systems, and automation pipelines — and now own systems end-to-end, from backend and LLM/agent features to data ingestion, transformation, and the analytics layer on top.",
+    "Day to day I build backend services and the AI on top — a multi-agent LLM concierge on Amazon Bedrock with an MCP tool server and SSE streaming — alongside code-first PySpark ETL on Databricks, resilient data-extraction behind enterprise bot-management, and hardened, secured APIs. On my own time I ship full products solo: an async financial-data engine and an AI job-intelligence platform with semantic résumé matching, front to back.",
   ],
   // FDE positioning — explicit, on-trend role framing
   aspiration: {
@@ -102,6 +107,7 @@ export type SkillGroup = { label: string; items: string[] };
 export const skills: SkillGroup[] = [
   { label: "Languages", items: ["Python", "SQL", "Golang"] },
   { label: "Backend & APIs", items: ["FastAPI", "Django", "DRF", "Celery", "Pydantic", "REST", "JWT / API-key security"] },
+  { label: "AI & LLM", items: ["Amazon Bedrock", "Claude", "LLM APIs (Groq, Gemini)", "AI agents / Agentic AI", "Model Context Protocol (MCP)", "RAG", "Embeddings (MiniLM)", "Prompt engineering"] },
   { label: "Data & ETL", items: ["PySpark", "Databricks", "Medallion ETL", "Pandas", "Web crawling", "Playwright", "BeautifulSoup"] },
   { label: "Datastores & Search", items: ["PostgreSQL", "MongoDB", "Redis", "Elasticsearch / OpenSearch", "pgvector", "DocumentDB", "AWS S3"] },
   { label: "Async & Messaging", items: ["asyncio", "async SQLAlchemy 2.0", "RabbitMQ", "Celery", "Streaming APIs"] },
@@ -128,9 +134,11 @@ export const experience: Experience[] = [
     current: true,
     promotion: true,
     bullets: [
-      "Build a code-first ETL pipeline on Databricks with PySpark, transforming data through a bronze → silver → gold medallion architecture, then loading the curated output into Elasticsearch.",
-      "Expose a streaming API that delivers data to clients in chunks, with Elasticsearch queries built dynamically from each client request's filter payload.",
-      "Scaling the architecture toward a centralized API that integrates an external data endpoint, a parse service to normalize responses, and a DocumentDB sink — delivering to clients while persisting for reuse.",
+      "Built the end-to-end backend for a client travel-aggregator portal and deployed it on AWS (ECR, EKS, CloudWatch, S3) — some services in Golang — fronted by a FastAPI control plane: a streaming reverse proxy with per-tenant JWT, Redis quota token-buckets, usage/GMV billing and PCI card-data scanning.",
+      "Built a multi-agent AI travel concierge on Amazon Bedrock with the Strands Agents SDK — a supervisor routing to booking and support sub-agents, Claude for reasoning and tool calling — plus an MCP (FastMCP) tool server exposing flight, stay, car and payment tools, and the MCP clients that consume it.",
+      "Engineered a dual-channel SSE streaming layer with LLM context compression (large result sets cached in DynamoDB, only a count exposed to the model) and a text-to-SQL analytics tool that generates validated, read-only DuckDB queries.",
+      "Build code-first PySpark ETL on Databricks (bronze → silver → gold Delta Lake) landing into Elasticsearch via Workflows, with a streaming API that serves curated data to clients in chunks from dynamically-built queries.",
+      "Built data-extraction services for sites behind enterprise bot-management (Kasada, Akamai), within terms of service — browser automation, session and fingerprint handling, adaptive pacing — and upgraded the in-house framework to multi-browser-engine collectors.",
     ],
   },
   {
@@ -138,10 +146,10 @@ export const experience: Experience[] = [
     company: "Engineo Solutions",
     period: "Nov 2024 — Apr 2026",
     bullets: [
-      "Built a distributed data-extraction platform for a US travel-domain client using Django, FastAPI, Celery, RabbitMQ, Redis, MongoDB and PostgreSQL for scalable aggregation and monitoring.",
-      "Engineered an automated ingestion pipeline for a Big-4 consulting firm — Excel → JSON → PostgreSQL via APIs — cutting manual effort ~70%, with parent-child relational mapping and FK resolution for multi-table loads.",
-      "Implemented Redis caching and rate-limiting (40%+ fewer redundant API calls) and a layered API security stack: API-key, IP allow-listing, JWT, CORS and bad-user-agent flagging.",
-      "Integrated AWS S3 for storage and AWS OpenSearch for indexing and fast retrieval; designed Celery + RabbitMQ pipelines for background processing.",
+      "Built a distributed backend platform for a US travel-domain client with Django, FastAPI, Celery, RabbitMQ, Redis, MongoDB and PostgreSQL, designing the task pipelines that run its background processing and an event-driven webhook system for real-time alerts.",
+      "Developed the in-house data-extraction framework and a distributed extraction platform — Playwright for JS-rendered pages, Requests + BeautifulSoup for HTTP, retries with backoff and header/session rotation — plus an airline crawling bot, a travel-airline ETL pipeline, and early lakehouse ETL.",
+      "Built a database automation pipeline for a schema-less platform at a Big-4 consulting firm — Excel → JSON → PostgreSQL via APIs with dynamic parent-child mapping and foreign-key resolution — cutting manual effort ~70%.",
+      "Implemented Redis caching and rate-limiting (40%+ fewer redundant API calls) behind a layered API security stack (API keys, IP allow-listing, JWT, CORS); integrated AWS S3 and OpenSearch.",
     ],
   },
 ];
@@ -166,7 +174,7 @@ export type Project = {
   problem: string;
   approach: string[];
   differentiator: string;
-  demoUrl: string; // localhost for now — swap to public URL after deploy
+  demoUrl?: string; // public demo URL; omit when the app is not publicly hosted
   repoUrl: string;
   cover: string;
   screenshots: Screenshot[];
@@ -209,7 +217,6 @@ export const projects: Project[] = [
     ],
     differentiator:
       "Mode A vs Mode B reconciliation — a fact-by-fact diff between the SEC's pre-parsed feed and the source iXBRL — surfaces value-level discrepancies and hidden/dimensional facts that consumers of the convenience API never see.",
-    demoUrl: "http://127.0.0.1:8000",
     repoUrl: "https://github.com/aman0981/XBRL_Engine",
     cover: "/screenshots/xbrl-company-aapl.png",
     screenshots: [
@@ -254,7 +261,7 @@ export const projects: Project[] = [
     ],
     differentiator:
       "One adapter contract spanning 13 ATS vendors — including 4 of the 5 enterprise 'big-5' — plus an idempotent, self-healing ingestion model that guarantees a partial or failed crawl never deletes live inventory.",
-    demoUrl: "http://127.0.0.1:3000",
+    demoUrl: "https://hirebeacon.in",
     repoUrl: "https://github.com/aman0981/HireBeacon",
     cover: "/screenshots/hb-government.png",
     screenshots: [
@@ -271,7 +278,7 @@ export const projects: Project[] = [
 // ----------------------------------------------------------------------------
 export const codingProfiles = {
   kicker: "Proof of work",
-  heading: "Problem-solving, on the record.",
+  heading: "Problem-solving, on the record",
   stats: [
     { value: "200+", label: "problems solved", detail: "LeetCode & HackerRank" },
     { value: "50", label: "day badge", detail: "LeetCode streak" },
@@ -284,7 +291,7 @@ export const codingProfiles = {
 // ----------------------------------------------------------------------------
 export const contact = {
   kicker: "Contact",
-  heading: "Let's build something that ships.",
+  heading: "Let's build something that ships",
   blurb:
     "Open to Software Engineer / Data Engineer roles and forward-deployed opportunities. The fastest way to reach me is email — or send a note below.",
   email: "amannikumbh73@gmail.com",

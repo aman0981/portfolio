@@ -112,7 +112,7 @@ export function Contact() {
                   target={s.icon === "mail" ? undefined : "_blank"}
                   rel="noreferrer noopener"
                   aria-label={s.label}
-                  className="grid h-10 w-10 place-items-center rounded-lg border border-border-strong bg-white/[0.02] text-fg-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/40 hover:text-accent focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2"
+                  className="grid h-10 w-10 place-items-center rounded-lg border border-border-strong bg-white/[0.02] text-fg-3 transition-colors duration-200 hover:border-accent/40 hover:text-accent focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2"
                 >
                   <SocialIcon name={s.icon} className="h-[18px] w-[18px]" />
                 </a>
@@ -127,7 +127,7 @@ export function Contact() {
             noValidate
             onSubmit={handleSubmit}
             aria-label="Contact form"
-            className="rounded-2xl border border-border-strong bg-surface p-6 transition-all duration-200 md:p-8"
+            className="rounded-2xl border border-border-strong bg-surface p-6 md:p-8"
           >
             <div className="flex flex-col gap-5">
               {/* Name */}

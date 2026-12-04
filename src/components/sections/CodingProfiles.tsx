@@ -16,7 +16,7 @@ export function CodingProfiles() {
       <ul className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-3">
         {codingProfiles.stats.map((stat, i) => (
           <Reveal key={stat.label} delay={i * 0.06}>
-            <li className="flex h-full flex-col items-center justify-center rounded-2xl border border-border-strong bg-elevated p-6 text-center transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/30">
+            <li className="flex h-full flex-col items-center justify-center rounded-2xl border border-border-strong bg-elevated p-6 text-center transition-colors duration-200 hover:border-accent/30">
               <span className="tnum text-3xl font-medium text-accent md:text-4xl">
                 {stat.value}
               </span>

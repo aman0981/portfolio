@@ -24,7 +24,7 @@ export function About() {
 
           {/* Education */}
           <Reveal delay={0.24} className="mt-10">
-            <div className="flex items-start gap-4 rounded-2xl border border-border-strong bg-surface p-5 transition-all duration-200 hover:border-accent/30">
+            <div className="flex items-start gap-4 rounded-2xl border border-border-strong bg-surface p-5 transition-colors duration-200 hover:border-accent/30">
               <span
                 className="mt-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-border-strong bg-elevated text-accent"
                 aria-hidden="true"
@@ -80,11 +80,6 @@ export function About() {
               className="bg-grid pointer-events-none absolute inset-0 opacity-[0.4]"
               aria-hidden="true"
             />
-            <div
-              className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-accent/10 blur-3xl"
-              aria-hidden="true"
-            />
-
             <div className="relative">
               <span className="kicker">Where I am headed</span>
               <h3 className="tracking-tightish mt-3 text-2xl font-medium text-fg">

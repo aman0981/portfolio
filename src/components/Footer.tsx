@@ -14,7 +14,7 @@ export function Footer() {
             <span className="text-sm font-medium text-fg">{profile.name}</span>
           </div>
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-fg-4">
-            {profile.role} · {profile.location}. Built with Next.js, React Three Fiber & Tailwind.
+            {profile.role} · {profile.location}. Built with Next.js, React & Tailwind.
           </p>
         </div>
 
@@ -27,7 +27,7 @@ export function Footer() {
                 target={s.icon === "mail" ? undefined : "_blank"}
                 rel="noreferrer noopener"
                 aria-label={s.label}
-                className="grid h-10 w-10 place-items-center rounded-lg border border-border-strong bg-white/[0.02] text-fg-3 transition-all hover:border-accent/40 hover:text-accent focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2"
+                className="grid h-10 w-10 place-items-center rounded-lg border border-border-strong bg-white/[0.02] text-fg-3 transition-colors hover:border-accent/40 hover:text-accent focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2"
               >
                 <SocialIcon name={s.icon} className="h-[18px] w-[18px]" />
               </a>
