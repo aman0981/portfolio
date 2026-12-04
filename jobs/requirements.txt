@@ -1,0 +1,2 @@
+# Job-matcher service — deliberately minimal (no ML, no LLM SDKs).
+requests>=2.31,<3

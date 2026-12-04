@@ -1,7 +1,7 @@
 # Master Profile — Aman Nikumb
 
 > Factual career data store in the Resume Tailor plugin format. NOT a formatted resume.
-> Every statement below is traceable to one of: `public/Aman_Nikumb_Resume.pdf` (CUR), `public/Aman_Nikumb_Resume_old.pdf` (OLD), `src/lib/content.ts` (SITE), the candidate's answers on 2026-09-14 (USER-1), his corrections and additions on 2026-10-02 (USER-2), the live hirebeacon.in /about page read 2026-10-03 (LIVE), the LinkedIn profile export `Profile.pdf` read 2026-10-05 (LI), his Naukri profile screenshots read 2026-10-12 (NK), or his answers on 2026-10-12 (USER-3).
+> Every statement below is traceable to one of: `public/Aman_Nikumb_Resume.pdf` (CUR), `public/Aman_Nikumb_Resume_old.pdf` (OLD), `src/lib/content.ts` (SITE), the candidate's answers on 2026-09-14 (USER-1), his corrections and additions on 2026-10-02 (USER-2), the live hirebeacon.in /about page read 2026-10-03 (LIVE), the LinkedIn profile export `Profile.pdf` read 2026-10-05 (LI), his Naukri profile screenshots read 2026-10-12 (NK), his answers on 2026-10-12 (USER-3), his application email on 2026-10-14 (USER-4), or his answers on 2026-12-03 (USER-5).
 > Anything not listed here must NOT appear in a tailored resume.
 
 ## Contact
@@ -26,7 +26,7 @@ Side projects (solo, 2026): XBRL Intelligence Engine (async multi-source financi
 ## Visibility Schema
 - `always` — include in every variant
 - `variant-specific` — include only for listed Variants
-- Known variants: `web-scraping` (Web Scraping / Web Data Extraction / Crawler Engineer), `data-engineer` (Junior/Data Engineer, ETL / Data Platform Engineer)
+- Known variants: `web-scraping` (Web Scraping / Web Data Extraction / Crawler Engineer), `data-engineer` (Junior/Data Engineer, ETL / Data Platform Engineer), `ai-engineer` (AI Engineer / LLM Engineer / GenAI Engineer / Python Backend + AI Engineer)
 
 ## Roles
 
@@ -51,6 +51,19 @@ Technologies: Python, Golang, FastAPI, AWS (ECR, EKS, CloudWatch, S3), browser a
 - Medallion layers stored as Delta Lake tables; runs orchestrated with Databricks Workflows/Jobs; raw data lands in cloud object storage before the bronze layer. (USER-1 — cloud provider for this workspace still not stated; do NOT name AWS/Azure/GCP for the Databricks landing zone)
 - Expose a streaming API that delivers data to clients in chunks, with Elasticsearch queries built dynamically from each client request's filter payload. (CUR, SITE)
 - Scaling toward a centralized API integrating an external data endpoint, a parse service to normalize responses, and a DocumentDB sink. (CUR, SITE — in progress; phrase as "designing/scaling", not "delivered")
+
+**AI / Platform track — Variants: `ai-engineer` (added 2026-12-03, USER-5)**
+> Work on the **"Odynn TravelBot"** AI travel concierge (two repos: the Engineo-owned SDK + governance
+> control plane, and a Loka-authored AI agent). **Provenance note:** git authorship in both repos is
+> under teammate / vendor identities, not the candidate's; the contributions below are
+> candidate-confirmed (USER-5, 2026-12-03). Scope resume claims to these confirmed components, and be
+> ready to distinguish personal vs team work in interviews. **Do NOT claim as personal work:** the
+> LLM-as-judge evaluation framework, the AgentCore Memory strategy, the scope-guard classifier, the
+> IaC/CI, or the React SDK / front-ends (candidate did not select these on 2026-12-03).
+- Built the backend control plane (FastAPI) fronting a production AI travel-concierge agent: a streaming reverse proxy enforcing per-tenant authentication (RS256 JWT with automatic signing-key rotation), Redis quota token-buckets, entitlements and usage/GMV billing, and PCI card-data scanning. (USER-5 — "all backend work" on the governance layer)
+- Built a multi-agent AI concierge on **Amazon Bedrock** with the **Strands Agents SDK**: a supervisor routing to booking and customer-support sub-agents (agents-as-tools), with Claude for reasoning and tool/function calling. (USER-5)
+- Designed an **MCP (Model Context Protocol)** tool server with **FastMCP**, exposing flight/stay/car/payment tools over streamable-HTTP (IAM/SigV4 auth, per-agent tool allow-lists), plus the MCP clients that consume it. (USER-5)
+- Engineered a dual-channel **SSE streaming** protocol with **LLM context compression** (caching large result sets in DynamoDB and exposing only a count to the model) and a **text-to-SQL** analytics tool generating validated, read-only DuckDB queries over the cached results. (USER-5)
 
 Metrics: none verified for this role. Do not invent volumes, latencies, uptimes or row counts.
 
@@ -78,6 +91,14 @@ Metrics: ~70% manual-effort reduction; 40%+ fewer redundant API calls.
   Naukri wording is "Engineered multi-tenant architecture to handle onboarding workflows, authentication, and
   configuration"; USER-3 confirmed it accurate on 2026-10-12. Which role and period it belongs to is not stated, so
   attach it only to a whole-company entry such as Naukri's, never to one dated role.)
+- **Built an API gateway service and a cache service** (USER-4, from his own application email, 2026-10-14). His
+  wording: "Implemented API gateway service and cache service." The cache service is the natural home of the
+  recorded Redis caching and rate limiting (40%+), so the two may be stated together. Don't claim the security stack
+  ran *inside* the gateway; that link isn't recorded.
+- **Built an RBAC (role-based access control) service** (USER-4, same email). His wording: "Developed RBAC Service."
+  Can sit next to the multi-tenant work; don't assert they are one system.
+- **Built Docker images for services, with Docker Compose** (USER-4, same email). Routine at this level, so prefer it
+  as a skill rather than an achievement.
 - His Naukri text also calls the travel-client platform "a distributed microservice platform capable of processing
   high data volumes … for automated data aggregation and monitoring". Same project as the distributed extraction
   platform above; "high data volumes" is unquantified — never attach a number. Prefer "Built" to his "Architected".
@@ -187,7 +208,11 @@ Legend: **U** = used in work or a project (bullet evidence exists) · **L** = li
 
 **Backend & APIs:** FastAPI (U), Django (U), DRF (U), Celery (U), Pydantic (U), SQLAlchemy (L/U), REST (U), streaming/chunked APIs (U), JWT / API-key security (U), CORS (U), IP allow-listing (U), rate limiting (U)
 
-**Datastores & search:** PostgreSQL (U), MongoDB (U), Redis (U), Elasticsearch (U), AWS OpenSearch (U), pgvector (U), DocumentDB (U — in-progress design), AWS S3 (U), Supabase (U)
+**AI / LLM & agentic:** Amazon Bedrock (U, USER-5), Claude / Sonnet via Bedrock (U, USER-5), Strands Agents SDK (U, USER-5), multi-agent orchestration / agents-as-tools (U, USER-5), AI agents / Agentic AI (U, USER-5), tool / function calling (U, USER-5), MCP — Model Context Protocol via FastMCP server + MCP clients (U, USER-5), prompt engineering (U, USER-5), LLM context compression (U, USER-5), text-to-SQL / DuckDB (U, USER-5), streaming responses / SSE (U, USER-5), structured output (U, USER-5), LLM API integration — Groq, Gemini (U — HireBeacon)
+
+**RAG & retrieval:** RAG (U — HireBeacon résumé→job matching), semantic search / semantic matching (U — HireBeacon), vector similarity (U), pgvector (U), embeddings — Sentence-Transformers MiniLM 384-dim (U — HireBeacon), LLM-grounded rationale (U — HireBeacon "Ask Beam" explainer), agentic retrieval — long-term memory & web search (C — Travel_chatBot; describe as *agentic*, NOT vector RAG)
+
+**Datastores & search:** PostgreSQL (U), MongoDB (U), Redis (U), Elasticsearch (U), AWS OpenSearch (U), pgvector (U), DocumentDB (U — in-progress design), DynamoDB (U, USER-5 — Odynn options cache / payment sessions), DuckDB (U, USER-5 — text-to-SQL over cached results), AWS S3 (U), Supabase (U)
 
 **Async & messaging:** asyncio (U), async SQLAlchemy 2.0 / asyncpg (U), RabbitMQ (U), Celery (U)
 
@@ -211,6 +236,8 @@ Never round these up. Add months only for skills still in use.
 
 **Still NOT claimable (no evidence as of 2026-10-02):** Airflow, dbt, Fivetran, Azure Data Factory, Kafka, Snowflake, BigQuery, Redshift, Spark SQL / Databricks SQL, Unity Catalog, Delta Live Tables, Spark performance tuning, Scrapy, httpx, XPath, Terraform, Azure, GCP, Kubernetes as an operator (EKS is deployment-level working knowledge only, not cluster administration).
 
+**Still NOT claimable — AI side (2026-12-03, USER-5):** LangChain, LlamaIndex, OpenAI SDK, Anthropic SDK (direct, outside Bedrock), Pinecone, Weaviate, FAISS, Chroma, Qdrant, Milvus, fine-tuning / PEFT / LoRA / QLoRA, quantization, vLLM / TGI, LangGraph, CrewAI, AutoGen, LangSmith, Semantic Kernel, Haystack. Also present in the Odynn codebase but **not the candidate's personal work**, so never claimed: the LLM-as-judge evaluation framework, the AgentCore Memory (`USER_PREFERENCE_OVERRIDE`) strategy, the scope-guard classifier, the IaC/CI, and the React SDK / front-ends. Travel_chatBot has **no vector RAG / embeddings** — its retrieval is agentic (AgentCore memory, managed web search, text-to-SQL); the only vector-RAG evidence is HireBeacon (pgvector + MiniLM embeddings).
+
 ## Languages
 - English (working language of all documents; proficiency not stated — omit from resume)
 
@@ -233,5 +260,7 @@ Never round these up. Add months only for skills still in use.
 - Experience framing: "2 years" (USER-1).
 - Data-engineering depth: intermediate (USER-1). Do not present as senior or advanced.
 - **Variant split (USER-2):** the backend/extraction track of the current role anchors the `web-scraping` resume; the Databricks/PySpark track anchors the `data-engineer` resume. Both are real, concurrent work in the same role — foregrounding one per resume is emphasis, not omission of the other's existence.
+- **Variant split — AI (USER-5, 2026-12-03):** the current role's AI/platform track (Odynn TravelBot) anchors the new `ai-engineer` resume, the same way the extraction and Databricks tracks anchor the other two. All are concurrent work in the same role.
+- **AI experience duration (USER-5):** AI work at Engineo (Odynn) is ~6 months (repo history from Jul 2026); combined with HireBeacon's 2026 LLM/semantic work it reads as "about a year" of AI involvement. Present as prose ("over the past year"), never as a counted skill-duration — the ledger rule (never round up) still applies. Do NOT put a hard "1 year of AI" figure on the resume.
 - No employment gaps; no date overlaps.
 - Still missing, and worth capturing for future versions: scraping scale for the travel client (sites or pages per day, run cadence) and what data was extracted; the cloud provider behind the Databricks workspace and its data volumes; whether Spark SQL is used; any real job description to re-tailor against.

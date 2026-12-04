@@ -1,0 +1,68 @@
+name: job-matcher
+
+# Daily job-match digest to Telegram.
+# Discovers jobs from public ATS APIs (Greenhouse/Ashby/Lever/SmartRecruiters/Recruitee) and
+# LinkedIn (via Serper), scores each against Aman's three resume variants, and posts new,
+# strong, India-applicable matches. State (seen_jobs.json) is committed back so jobs are never
+# re-posted. ATS APIs need no key; only Serper + Telegram do.
+
+on:
+  schedule:
+    - cron: "30 3 * * *"      # 03:30 UTC = 09:00 IST, daily
+  workflow_dispatch:           # manual run button
+    inputs:
+      dry_run:
+        description: "Print the digest instead of posting"
+        type: boolean
+        default: false
+      threshold:
+        description: "Min match % for an ATS job to post (blank = default 45)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write              # to commit the updated seen_jobs.json
+
+concurrency:
+  group: job-matcher
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r jobs/requirements.txt
+
+      - name: Run job matcher
+        env:
+          SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          MATCH_THRESHOLD: ${{ github.event.inputs.threshold }}
+        run: |
+          cd jobs
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            python run.py --dry-run
+          else
+            python run.py
+          fi
+
+      - name: Commit updated state
+        if: ${{ github.event.inputs.dry_run != 'true' }}
+        run: |
+          if [ -n "$(git status --porcelain jobs/state/seen_jobs.json)" ]; then
+            git config user.name  "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add jobs/state/seen_jobs.json
+            git commit -m "chore(jobs): update seen-jobs state [skip ci]"
+            git push
+          else
+            echo "No state change to commit."
+          fi

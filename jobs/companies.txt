@@ -1,0 +1,12 @@
+# Optional seed of ATS boards to poll directly every run (no Serper budget, full JD text).
+# One `provider:slug` per line. Provider is one of: greenhouse, ashby, lever, smartrecruiters,
+# recruitee. The slug is the company's board id (the segment in its board URL, e.g.
+# https://boards.greenhouse.io/<slug> or https://jobs.ashbyhq.com/<slug>).
+# Lines starting with # are comments; the file is safe to leave fully commented out.
+#
+# Add India-hiring companies whose boards you want scanned daily regardless of Google indexing:
+# greenhouse:razorpay
+# ashby:postman
+# lever:zomato
+# smartrecruiters:SomeCompanyId
+# recruitee:somecompany

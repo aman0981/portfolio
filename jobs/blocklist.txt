@@ -1,0 +1,8 @@
+# Blocklist — companies or domains to suppress from the digest (one per line).
+# A line matches if it appears in the job's company name OR its apply URL (case-insensitive).
+# This is a filter only, never a scoring input. Lines starting with # are comments.
+#
+# Examples (uncomment / edit):
+# randstad
+# staffing-agency-name
+# some-recruiting-firm.com

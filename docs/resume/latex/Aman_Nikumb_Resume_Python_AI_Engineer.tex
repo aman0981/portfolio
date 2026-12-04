@@ -1,0 +1,77 @@
+% Aman Nikumb — Python Backend & AI Engineer resume (Resume C, hybrid)
+% Targets AI Engineer / LLM Engineer / GenAI Engineer and Python-backend-with-AI roles.
+% Backend-led hybrid: ~2 years Python backend foregrounding ~1 year of AI/LLM engineering.
+% Keyword basis: docs/resume/jd-research/python-backend-and-ai-engineer.md
+% Compile: bash docs/resume/tools/compile.sh docs/resume/latex/Aman_Nikumb_Resume_Python_AI_Engineer.tex
+% Every claim is traceable to docs/resume/master-profile.md (AI claims: USER-5, 2026-12-03).
+\documentclass[10pt,a4paper]{article}
+\usepackage[teal]{amanresume}
+\hypersetup{
+  pdftitle={Aman Nikumb - Python Backend and AI Engineer Resume},
+  pdfauthor={Aman Nikumb},
+  pdfsubject={AI Engineer / LLM Engineer / Python Backend Engineer resume},
+  pdfkeywords={AI Engineer, LLM, GenAI, Generative AI, Agentic AI, AI Agents, Multi-Agent,
+    MCP, Model Context Protocol, RAG, Retrieval-Augmented Generation, semantic search,
+    vector database, pgvector, embeddings, Amazon Bedrock, Claude, Strands Agents, FastMCP,
+    prompt engineering, tool calling, function calling, text-to-SQL, LLM context compression,
+    Python, FastAPI, Django, DRF, REST API, Backend Engineer, Python Developer, microservices,
+    asyncio, PostgreSQL, Redis, DynamoDB, DuckDB, Docker, AWS, Pytest, Golang}
+}
+
+\begin{document}
+
+\ARname{Aman Nikumb}
+% Headline carries the exact phrases the target title searches match on:
+% "Python", "Backend ... Engineer", "AI Engineer", plus "LLM", "RAG", "Agentic AI".
+\ARtagline{Python Backend \& AI Engineer \textbar\ LLM, RAG \& Agentic AI}
+\ARcontact{Gurugram, India\sep +91 85140 87234\sep
+  \clink{mailto:amannikumbh73@gmail.com}{amannikumbh73@gmail.com}\sep
+  \clink{https://www.linkedin.com/in/aman-nikumb-6922a6216/}{linkedin.com/in/aman-nikumb}\sep
+  \clink{https://github.com/aman0981}{github.com/aman0981}}
+
+\section{Summary}
+\summary{Python backend engineer with two years building production services --- REST APIs with FastAPI and Django over PostgreSQL, MongoDB and Redis --- now focused on AI and LLM engineering. Over the past year, built the backend control plane and agent components of a production AI travel concierge: a multi-agent system on Amazon Bedrock with Claude, an MCP tool server, and an SSE streaming layer with LLM context compression and text-to-SQL analytics. Also built semantic resume-to-job matching on pgvector embeddings with LLM-grounded rationale over about 70,000 live listings.}
+
+\section{Technical Skills}
+\skillline{AI \& LLM Engineering}{Amazon Bedrock, Claude (Sonnet), Strands Agents SDK, multi-agent orchestration (supervisor/sub-agents, agents-as-tools), AI agents / Agentic AI, tool/function calling, prompt engineering, LLM context compression, structured output, LLM API integration (Groq, Gemini)}
+\skillline{MCP \& Agent Tooling}{Model Context Protocol (MCP), FastMCP tool server, MCP clients, per-agent tool allow-lists, text-to-SQL (DuckDB), streaming responses (SSE)}
+\skillline{RAG \& Retrieval}{RAG, semantic search, vector similarity, pgvector, embeddings (Sentence-Transformers MiniLM, 384-dim), LLM-grounded rationale, Elasticsearch/OpenSearch}
+\skillline{Backend \& APIs}{Python 3, FastAPI, Django, DRF, REST API design, microservices, Pydantic, SQLAlchemy, asyncio, Celery, RabbitMQ, JWT/API-key authentication, rate limiting, streaming/chunked APIs, Pytest}
+\skillline{Data, Cloud \& DevOps}{PostgreSQL, MongoDB, Redis, DynamoDB, Elasticsearch/OpenSearch, pgvector, AWS (Bedrock, S3, ECR, EKS, CloudWatch), Docker, Git, GitHub Actions CI}
+
+\section{Experience}
+\entry{Software Engineer -- Data}{Engineo Solutions Pvt Ltd}{Gurugram}{Apr 2026 - Present}
+\subentry{Promoted from Associate Software Engineer in April 2026}
+\begin{itemize}
+  \item Built the backend control plane with FastAPI fronting a production AI travel-concierge agent: a streaming reverse proxy enforcing per-tenant authentication (RS256 JWT with automatic signing-key rotation), Redis quota token-buckets, entitlements and usage/GMV billing, and PCI card-data scanning.
+  \item Built a multi-agent AI concierge on Amazon Bedrock with the Strands Agents SDK --- a supervisor routing to booking and customer-support sub-agents (agents-as-tools), with Claude for reasoning and tool/function calling.
+  \item Designed an MCP (Model Context Protocol) tool server with FastMCP exposing flight, stay, car and payment tools over streamable HTTP with IAM/SigV4 auth and per-agent tool allow-lists, plus the MCP clients that consume it.
+  \item Engineered a dual-channel SSE streaming protocol with LLM context compression --- caching large result sets in DynamoDB and exposing only a count to the model --- and a text-to-SQL analytics tool that generates validated, read-only DuckDB queries over the cached results.
+\end{itemize}
+
+\entry{Associate Software Engineer -- Data}{Engineo Solutions Pvt Ltd}{Gurugram}{Nov 2024 - Mar 2026}
+\begin{itemize}
+  \item Built a distributed backend platform for a US travel-domain client with Django, FastAPI, Celery, RabbitMQ, Redis, MongoDB and PostgreSQL, designing the task pipelines that run its background processing.
+  \item Implemented Redis caching and rate limiting that removed 40\%+ of redundant API calls, plus a layered API security stack (API keys, IP allow-listing, JWT, CORS); integrated AWS S3 and OpenSearch.
+  \item Built a database automation pipeline for a schema-less platform at a Big-4 consulting firm: Excel to JSON to PostgreSQL through APIs, with dynamic parent-child relational mapping and foreign-key resolution across tables, cutting manual effort by about 70\%.
+\end{itemize}
+
+\section{Projects}
+\project{HireBeacon}{live job-intelligence platform with semantic matching (solo)}{hirebeacon.in}{https://hirebeacon.in}{Python \textbar\ FastAPI \textbar\ PostgreSQL (Supabase, pgvector) \textbar\ MiniLM embeddings \textbar\ Groq / Gemini \textbar\ Next.js}
+\begin{itemize}
+  \item Built semantic resume-to-job matching: PDF to LLM skill extraction, MiniLM 384-dim embeddings, and pgvector cosine top-25 via a Postgres RPC, then an LLM-generated rationale grounded only on the computed match.
+  \item Daily ingestion across 4,959 company career pages keeping about 70,000 live listings refreshed; idempotent loads whose close-out gate blocks deletions when a crawl returns under 50\% of baseline; 336 automated tests.
+\end{itemize}
+
+\project{XBRL Intelligence Engine}{async FastAPI service and multi-source ETL (solo)}{github.com/aman0981/XBRL\_Engine}{https://github.com/aman0981/XBRL_Engine}{Python \textbar\ FastAPI \textbar\ async SQLAlchemy 2.0 / asyncpg \textbar\ PostgreSQL \textbar\ Docker}
+\begin{itemize}
+  \item Async, multi-source ETL ingesting XBRL/iXBRL from SEC EDGAR, EU ESEF and direct upload into one canonical financial model (24,852 facts, 71 filings, 552 line items), guarded by 135 unit and Postgres integration tests.
+\end{itemize}
+
+\section{Education}
+\edu{B.Tech, Computer Science}{GITA Autonomous College}{GPA 8.54}{2020 - 2024}
+
+\section{Certifications \& Achievements}
+\summary{\textbf{Certifications:} Build REST APIs with FastAPI; Become a Django Developer (LinkedIn Learning); 100 Days of Code (Udemy).\ \ \textbf{Problem solving:} 200+ problems on LeetCode and HackerRank; LeetCode 50-Days and Top SQL 50 badges.}
+
+\end{document}
