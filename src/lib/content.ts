@@ -41,7 +41,7 @@ export const profile = {
   // Hero value-proposition — Forward Deployed Engineer trajectory
   tagline: "I turn client requirements into shipped software — backend APIs, LLM & multi-agent AI systems, and the data pipelines and analytics behind them.",
   heroLine: "Backend & AI engineer building LLM and multi-agent systems, data pipelines, and distributed services — end to end.",
-  yearsExperience: "1.5+",
+  yearsExperience: "2+",
 };
 
 export type Social = {
@@ -73,7 +73,7 @@ export const about = {
   kicker: "About",
   heading: "Backend roots, AI & data focus",
   paragraphs: [
-    "I'm a Software Engineer on the Data team at Engineo Solutions, where I was promoted from Associate Software Engineer in April 2026. Over 1.5+ years I've designed scalable APIs, distributed systems, and automation pipelines — and now own systems end-to-end, from backend and LLM/agent features to data ingestion, transformation, and the analytics layer on top.",
+    "I'm a Software Engineer on the Data team at Engineo Solutions, where I was promoted from Associate Software Engineer in April 2026. Over 2+ years I've designed scalable APIs, distributed systems, and automation pipelines — and now own systems end-to-end, from backend and LLM/agent features to data ingestion, transformation, and the analytics layer on top.",
     "Day to day I build backend services and the AI on top — a multi-agent LLM concierge on Amazon Bedrock with an MCP tool server and SSE streaming — alongside code-first PySpark ETL on Databricks, resilient data-extraction behind enterprise bot-management, and hardened, secured APIs. On my own time I ship full products solo: an async financial-data engine and an AI job-intelligence platform with semantic résumé matching, front to back.",
   ],
   // FDE positioning — explicit, on-trend role framing
