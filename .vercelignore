@@ -1,0 +1,8 @@
+# Not part of the portfolio web app — kept out of the Vercel build.
+# jobs/  : standalone Python job-matcher, runs on GitHub Actions (cron), no web endpoints
+# docs/  : résumé LaTeX/PDF sources + career notes (the served résumé lives in public/)
+# .claude/, .verify/ : local tooling and QA screenshots
+jobs
+docs
+.claude
+.verify
