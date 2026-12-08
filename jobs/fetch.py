@@ -17,7 +17,7 @@ import urllib.parse
 from pathlib import Path
 
 import jobkey
-from providers import ats, base, serper
+from providers import aggregators, ats, base, serper
 
 COMPANIES_FILE = Path(__file__).resolve().parent / "companies.txt"
 
@@ -119,6 +119,9 @@ def fetch_jobs(limit: int = 0, use_serper: bool = True, **_ignore) -> list[dict]
         if got:
             print(f"::   {prov}:{slug} -> {len(got)} jobs")
             records.extend(got)
+
+    # 3b. Aggregator APIs (Adzuna / Jooble) — each self-skips when its key is unset.
+    records.extend(aggregators.fetch_all())
 
     # 4. Assign canonical job-key + de-duplicate (keep the record with the fuller JD).
     by_key: dict[str, dict] = {}

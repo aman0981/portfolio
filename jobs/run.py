@@ -14,9 +14,13 @@ Usage:
 Env (see jobs/README.md):
   SERPER_API_KEY                                  (required unless --no-serper; ATS APIs need no key)
   TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID            (required unless --dry-run)
-  MATCH_THRESHOLD      default 45   (min % for a full-JD / ATS job to post)
+  MATCH_THRESHOLD      default 45   (min % for a full-JD / ATS job to post; a title hit posts from 35)
   LINKEDIN_THRESHOLD   default 20   (min % for a snippet-only LinkedIn job; also needs a title hit)
   MAX_FETCH            default 0    (0 = no cap on jobs considered)
+  NOTIFY_EMPTY         default on   (post a one-line heartbeat when 0 matches; set 0 to silence)
+  SERPER_FRESHNESS     default qdr:m (Serper recency window; qdr:w = past week, "" = any time)
+  ADZUNA_APP_ID, ADZUNA_APP_KEY                   (optional; Adzuna aggregator, free dev key)
+  JOOBLE_API_KEY                                  (optional; Jooble aggregator, free key)
 """
 from __future__ import annotations
 
@@ -47,6 +51,15 @@ def _int_env(name: str, default: int) -> int:
         return default
 
 
+def _bool_env(name: str, default: bool) -> bool:
+    v = os.environ.get(name, "").strip().lower()
+    if v in ("1", "true", "yes", "on"):
+        return True
+    if v in ("0", "false", "no", "off"):
+        return False
+    return default
+
+
 def _load_blocklist() -> list[str]:
     """blocklist.txt: one company name or domain per line (# comments / blanks ignored)."""
     try:
@@ -71,13 +84,14 @@ def _blocked(job: dict, blocklist: list[str]) -> bool:
 
 
 def _accepted(job: dict, m, ats_thresh: int, li_thresh: int) -> bool:
-    """Precision gate: strong & genuinely applicable only."""
+    """Precision gate: a strong fit, or a clear role-title match at a decent score."""
     if not matcher.location_ok(job):
         return False
     if (job.get("source") or "") == "linkedin":
         # Thin snippets must clear a lower bar AND actually name a matching role title.
         return m.score >= li_thresh and m.title_signal
-    return m.score >= ats_thresh      # full-JD ATS jobs held to the higher bar
+    # Full-JD ATS jobs: the high bar, OR the right role (a title hit) at the Good band.
+    return m.score >= ats_thresh or (m.score >= matcher.GOOD_MIN and m.title_signal)
 
 
 def main() -> int:
@@ -118,7 +132,11 @@ def main() -> int:
     results.sort(key=lambda r: r[1].score, reverse=True)
     if n_blocked:
         print(f":: {n_blocked} job(s) skipped by blocklist")
-    print(f":: {len(results)} new matches (ATS >= {a.threshold}%, LinkedIn >= {a.linkedin_threshold}% + title)")
+    summary = (f"scanned {len(jobs)}, {len(results)} match"
+               f"{'' if len(results) == 1 else 'es'} "
+               f"(ATS >= {a.threshold}% or title + >= {matcher.GOOD_MIN}%; "
+               f"LinkedIn >= {a.linkedin_threshold}% + title)")
+    print(f":: {summary}")
 
     cards = [telegram.format_job(job, m) for job, m in results]
     header = (f"\U0001F4E2 <b>Job matches</b> — {len(results)} new opening"
@@ -133,6 +151,10 @@ def main() -> int:
 
     if not results:
         print(":: nothing new to post; done")
+        if _bool_env("NOTIFY_EMPTY", True):
+            telegram.send([f"\U0001F50E <b>Job matcher ran</b> — {summary}. "
+                           f"No new matches today."])
+            print(":: heartbeat sent")
         return 0
 
     messages = telegram.build_messages(cards, header)

@@ -23,9 +23,13 @@ public ATS JSON (full JD text) ◄──────── providers/ats.py ─�
 ```
 
 - **`providers/ats.py`** — key-less public ATS fetchers: **Greenhouse, Ashby, Lever,
-  SmartRecruiters, Recruitee**. Each returns the **full job description**, so matching is
+  SmartRecruiters, Recruitee, Workable**. Each returns the **full job description**, so matching is
   accurate instead of guessing from a snippet. These JSON APIs need no API key and aren't
   IP-blocked the way LinkedIn/Google HTML is.
+- **`providers/aggregators.py`** — optional official job-search APIs, **Adzuna** and **Jooble**
+  (India-scoped, free keys via env). They legitimately surface Indeed/Naukri-style listings; each
+  self-skips when its key is unset. (We deliberately do **not** scrape Naukri/Indeed/Instahyre/
+  LinkedIn with account logins — ToS violation and account-ban risk.)
 - **`providers/serper.py`** — runs Google queries (via [Serper.dev](https://serper.dev)) for
   your role phrases, over `site:linkedin.com/jobs` **and** the ATS boards. LinkedIn hits become
   snippet matches (link-only, never scraped); ATS hits are parsed to `(provider, slug)` and the
@@ -76,7 +80,11 @@ Repo → **Settings → Secrets and variables → Actions → New repository sec
 | `TELEGRAM_CHAT_ID` | `@channel` or `-100…` | step 1 |
 
 > No Supabase/HireBeacon secrets any more, and **no keys for the ATS boards** — Greenhouse,
-> Ashby, Lever, SmartRecruiters and Recruitee all serve these job feeds publicly.
+> Ashby, Lever, SmartRecruiters, Recruitee and Workable all serve these job feeds publicly.
+>
+> **Optional** aggregator keys broaden coverage with Indeed/Naukri-style India listings: add
+> `ADZUNA_APP_ID` + `ADZUNA_APP_KEY` (free at developer.adzuna.com) and/or `JOOBLE_API_KEY`
+> (free at jooble.org/api/about). Absent → those sources simply skip.
 
 ### 4. Done
 The workflow [`.github/workflows/job-matcher.yml`](../.github/workflows/job-matcher.yml) runs daily
@@ -138,7 +146,7 @@ lever:zomato
 - **Coverage.** Serper discovery only sees ATS boards Google has indexed; `companies.txt` covers
   any board directly. Workday / BambooHR / Teamtailor are per-tenant or keyed — added later via the
   same provider pattern.
-- **Freshness** is approximate (`qdr:w` + each board's posted date when present), not "posted today".
+- **Freshness** is approximate (`qdr:m` + each board's posted date when present), not "posted today".
 - Deterministic keyword fit is a strong signal, **not** a human read — the digest is a shortlist to
   review, not an auto-apply.
 ```

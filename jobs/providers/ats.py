@@ -29,6 +29,7 @@ API_HOSTS = {
     "lever": "api.lever.co",
     "smartrecruiters": "api.smartrecruiters.com",
     "recruitee": "{slug}.recruitee.com",
+    "workable": "apply.workable.com",
 }
 
 _SLUG = re.compile(r"[^A-Za-z0-9._-]")
@@ -224,6 +225,41 @@ def recruitee(slug: str) -> list[dict]:
     return out
 
 
+# --------------------------------------------------------------------------- Workable
+def workable(slug: str) -> list[dict]:
+    slug = _safe_slug(slug)
+    if not slug:
+        return []
+    # Keyless public widget API; ?details=true includes the HTML job description.
+    url = f"https://{API_HOSTS['workable']}/api/v1/widget/accounts/{slug}?details=true"
+    data = base.get_json(url)
+    jobs = (data or {}).get("jobs") if isinstance(data, dict) else None
+    if not isinstance(jobs, list):
+        return []
+    company = (data.get("name") if isinstance(data, dict) else "") or slug
+    out = []
+    for j in jobs[:PER_BOARD_CAP]:
+        if not isinstance(j, dict):
+            continue
+        locs = j.get("locations") if isinstance(j.get("locations"), list) else []
+        loc0 = locs[0] if locs and isinstance(locs[0], dict) else {}
+        parts = [loc0.get("city") or j.get("city"),
+                 loc0.get("region") or j.get("state"),
+                 loc0.get("country") or j.get("country")]
+        out.append(base.normalized_job(
+            title=j.get("title") or "",
+            company=company,
+            location=", ".join(x for x in parts if x),
+            jd_text=base.html_to_text(j.get("description") or ""),
+            source_url=j.get("shortlink") or j.get("url") or j.get("application_url") or "",
+            source_site="workable",
+            source="workable",
+            posted_date=_date(j.get("published_on") or j.get("created_at")),
+            is_remote=j.get("telecommuting"),
+        ))
+    return out
+
+
 # --------------------------------------------------------------------------- registry + URL parse
 FETCHERS = {
     "greenhouse": greenhouse,
@@ -231,6 +267,7 @@ FETCHERS = {
     "lever": lever,
     "smartrecruiters": smartrecruiters,
     "recruitee": recruitee,
+    "workable": workable,
 }
 
 
@@ -262,4 +299,10 @@ def parse_ats_url(url: str) -> tuple[str, str] | None:
     if host.endswith(".recruitee.com"):
         sub = host[: -len(".recruitee.com")]
         return ("recruitee", sub) if sub not in ("www", "api") else None
+    if host == "apply.workable.com":
+        # apply.workable.com/<slug>/jobs/view/<id>; skip /j/<shortcode> (carries no slug).
+        return ("workable", parts[0]) if parts and parts[0] != "j" else None
+    if host.endswith(".workable.com"):
+        sub = host[: -len(".workable.com")]
+        return ("workable", sub) if sub not in ("www", "apply", "jobs") else None
     return None

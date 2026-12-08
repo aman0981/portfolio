@@ -29,8 +29,11 @@ ROLE_PHRASES = (
 
 LINKEDIN_SITE = "site:linkedin.com/jobs"
 ATS_SITES = ("site:boards.greenhouse.io", "site:jobs.ashbyhq.com", "site:jobs.lever.co",
-             "site:jobs.smartrecruiters.com", "site:recruitee.com")
+             "site:jobs.smartrecruiters.com", "site:recruitee.com", "site:apply.workable.com")
 LOCATION = "india"
+# Recency bias. Past month (not week) gives a daily run a fuller pool; dedup
+# (jobs/state) prevents reposts. Override with SERPER_FRESHNESS (e.g. qdr:w, or "").
+FRESHNESS = os.environ.get("SERPER_FRESHNESS", "qdr:m").strip()
 
 
 def build_queries() -> list[str]:
@@ -46,7 +49,7 @@ def have_key() -> bool:
     return bool(os.environ.get("SERPER_API_KEY", "").strip())
 
 
-def search(queries, *, num: int = 20, freshness: str = "qdr:w") -> list[dict]:
+def search(queries, *, num: int = 20, freshness: str = FRESHNESS) -> list[dict]:
     """Run each query; return raw hits as {title, snippet, link}. Per-query failures are logged."""
     key = os.environ.get("SERPER_API_KEY", "").strip()
     if not key:
