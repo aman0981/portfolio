@@ -7,7 +7,7 @@ export const site = {
   name: "Aman Nikumb",
   role: "Software Engineer — Data",
   shortName: "Aman Nikumb",
-  url: "https://amannikumb.dev", // update to final domain before deploy
+  url: "https://aman-nikumb-portfolio.vercel.app", // production domain (Vercel)
   locale: "en_US",
   description:
     "Aman Nikumb — Software Engineer (Data). Backend & AI engineer building LLM and multi-agent systems, async ETL pipelines, and distributed services with Python, FastAPI, Amazon Bedrock, PySpark and PostgreSQL.",

@@ -4,5 +4,7 @@
 # Build:  docker build -t aman-resume-tex:latest docs/resume/tools
 FROM texlive/texlive:latest-medium
 RUN apt-get update && apt-get install -y --no-install-recommends poppler-utils && rm -rf /var/lib/apt/lists/*
-RUN tlmgr install titlesec sourcesans xcharter fira roboto fontawesome5 fontaxes
+# The base image's tlmgr can lag the live CTAN mirror ("tlmgr itself needs to be updated");
+# update it first so the package install below doesn't abort.
+RUN tlmgr update --self && tlmgr install titlesec sourcesans xcharter fira roboto fontawesome5 fontaxes
 RUN kpsewhich titlesec.sty sourcesans.sty XCharter.sty FiraSans.sty roboto.sty fontawesome5.sty fontaxes.sty && pdftoppm -v 2>&1 | head -1
